@@ -82,8 +82,6 @@ def translate_to_symbolic(
 
 def get_symbolic_language(dataset: str) -> str:
     """
-    Get the symbolic language for a dataset based on overall_task.md line 9
-
     Args:
         dataset: Dataset name
 
@@ -182,19 +180,7 @@ def main():
     parser.add_argument('--max_tokens', type=int, default=4000,
                         help='Max tokens for LLM generation')
 
-    # Prompt directory
-    parser.add_argument('--prompt_dir', type=str, default=None,
-                        help='Directory containing prompt templates')
-
     args = parser.parse_args()
-
-    # Set default prompt directory if not provided
-    if args.prompt_dir is None:
-        args.prompt_dir = os.path.join(
-            os.path.dirname(os.path.dirname(__file__)),
-            'prompts',
-            'cot'
-        )
 
     # Load input data
     print(f"Loading data from {args.input_file}")
@@ -212,7 +198,13 @@ def main():
 
     # Process translation
     print("Processing translations...")
-    results = process_translation(data, llm_helper, args.prompt_dir)
+    # Hardcode prompt directory for COT
+    prompt_dir = os.path.join(
+        os.path.dirname(os.path.dirname(__file__)),
+        'prompts',
+        'cot'
+    )
+    results = process_translation(data, llm_helper, prompt_dir)
 
     # Save results
     print(f"Saving results to {args.output_file}")

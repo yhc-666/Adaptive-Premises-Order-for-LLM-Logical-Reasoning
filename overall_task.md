@@ -23,4 +23,4 @@ Based on the current repo, I'd like to implement a new idea to solve logic quest
   - Adaptive-Order: Prompt LLM to reorganize the order of premises in the input question @data so that may be better solved. (Nothing else but reorder! Do not change other formats). And save the output @results. Note that the output format will be exactly same as questions in @data apart from the order of premises. In this step, the prompt should be able to configed seperately @adaptive-order-prompt-solver.txt. Note there should be an option in args to determine whether to reorder for ablation study. If adaptive=false then simple copy the original question over as output
   - Translate: Just copy over the file @translate_solve/step1_translate.py
   - Solve: Just copy over the file @translate_solve/step2_solve.py 
-  - Evaluate: Just copy over the file @translate_solve/step3_evaluate.py
+  - Evaluate: Just copy over the file @translate_solve/step3_evaluate.py Note to preserve the error type analysis as in @translate_solve

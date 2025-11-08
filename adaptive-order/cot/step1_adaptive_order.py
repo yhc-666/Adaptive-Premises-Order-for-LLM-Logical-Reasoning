@@ -134,11 +134,9 @@ def main():
                         help='Base output directory')
 
     # Adaptive reordering arguments
-    parser.add_argument('--adaptive',
+    parser.add_argument('--adaptive', type=lambda x: x.lower() in ['true', '1', 'yes'],
                         default=True,
                         help='Enable adaptive reordering (True/False)')
-    parser.add_argument('--method', type=str, choices=['cot', 'solver'], default='cot',
-                        help='Method type (cot or solver)')
 
     # LLM configuration
     parser.add_argument('--openai_api_key', type=str, default='sk-81c7577b681e483dbbb2b5e466db3688',
@@ -172,11 +170,11 @@ def main():
         max_tokens=args.max_tokens
     )
 
-    # Determine prompt file path
+    # Determine prompt file path (hardcoded for COT)
     prompt_file = os.path.join(
         os.path.dirname(os.path.dirname(__file__)),
         'prompts',
-        args.method,
+        'cot',
         'adaptive-order.txt'
     )
 
@@ -190,7 +188,7 @@ def main():
         args.output_dir,
         args.model,
         dataset_name,
-        args.method,
+        'cot',  # Hardcoded for COT method
         adaptive_dir,
         'step1_adaptive.json'
     )
