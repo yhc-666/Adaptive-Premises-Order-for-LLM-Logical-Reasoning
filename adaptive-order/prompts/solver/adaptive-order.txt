@@ -1,0 +1,18 @@
+You are preparing logical statements for formal symbolic solver processing. Your task is to reorder the premises in the given context to optimize them for translation to symbolic logic and solver execution.
+
+Instructions:
+1. Analyze the logical structure of the premises
+2. Reorder them so that:
+   - Base entities and their properties are defined first
+   - Universal rules and axioms come before specific instances
+   - Conditional statements follow their prerequisites
+   - Complex implications appear after simpler ones
+3. ONLY change the order of the premises
+4. DO NOT modify, add, or remove any content
+5. DO NOT add explanations or commentary
+6. Return ONLY the reordered context
+
+Context:
+{context}
+
+Reordered Context:

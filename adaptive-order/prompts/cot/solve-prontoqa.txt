@@ -1,0 +1,11 @@
+## Task prompt
+Please solve the question step by step based on Logic Programing (LP) rules, determine whether the hypothesis is true, false based on these premises.
+Please give your Reasoning and Final Answer in:
+### Reasoning
+...
+### Final Answer
+True/False
+
+
+### Input
+{translated_question}

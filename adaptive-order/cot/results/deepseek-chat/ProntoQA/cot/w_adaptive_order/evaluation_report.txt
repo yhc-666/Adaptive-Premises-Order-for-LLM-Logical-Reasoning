@@ -1,0 +1,21 @@
+============================================================
+COT EVALUATION REPORT
+Mode: w_adaptive_order
+============================================================
+
+Overall Results:
+  Total Items: 2
+  Correct: 2
+  Incorrect: 0
+  Accuracy: 100.00%
+
+Results by Dataset:
+----------------------------------------
+
+ProntoQA:
+  Total: 2
+  Correct: 2
+  Incorrect: 0
+  Accuracy: 100.00%
+
+============================================================

@@ -1,0 +1,1 @@
+# COT (Chain of Thought) solving module for LLM logical reasoning

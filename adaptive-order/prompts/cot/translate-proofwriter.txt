@@ -1,0 +1,41 @@
+## Task prompt
+Please parse the context and question into First-Order Logic formulas.  
+Please use symbols as much as possible to express, such as ∀, ∧, →, ⊕, ¬, etc.
+DO NOT SOLVE THE QUESTION!
+
+---
+
+### Example
+
+**Context:**
+If a cartoon character is yellow, it is from the Simpsons.  
+If a cartoon character is from Simpsons, then it is loved by children.  
+Ben is ugly or yellow.  
+Ramon being real is equivalent to Rhett being not modest and Philip being lazy.  
+
+**Question:**  
+Based on the above information, is the following statement true, false, or unknown? James does not have lunch in the company.
+
+**Output**
+Premises-FOL:
+∀x (Yellow(x) → Simpsons(x))  
+∀x (Simpsons(x) → Loved(x))  
+(Yellow(ben) ∨ Ugly(ben))  
+real(Ramon) ⟷ (¬modest(Rhett) ∧ lazy(Philip))
+
+Hypothesis-FOL:
+¬HasLunch(james, company)
+
+---
+
+### Input
+
+**Context:**
+{context}
+
+**Question:**  
+{question}
+
+---
+
+### Output

@@ -1,0 +1,55 @@
+## Task prompt
+Please solve the question step by step based on First-Order Logic rules such as Modus Ponens, determine whether the hypothesis is true, false, or unknown based on these premises.
+Please give your Reasoning and Final Answer in:
+### Reasoning
+...
+### Final Answer
+True/False/Unknown
+
+
+---
+
+### Example
+
+**Premises-FOL:**  
+1. AmericanPolitician(walterBrown) ∧ Lawyer(walterBrown) ∧ ServedAs(walterBrown, postMasterGeneral)  
+2. Graduated(walterBrown, harvard) ∧ GraduatedWith(walterBrown, bachelorsOfArt)  
+3. ∃t (In(walterBrown, toledo, t) ∧ In(walterBrownFather, toledo, t) ∧ PracticedLawTogether(walterBrown, walterBrownFather, t))  
+4. Married(katherinHafer, walterBrown)
+
+**Hypothesis-FOL:**  
+∃t (¬In(walterBrownFather, toledo, t))
+
+---
+
+### Reasoning
+
+#### Step 1: Analyze Walter Folger Brown’s presence in Toledo
+The third premise states that there exists a time *t* such that:  
+In(walterBrown, toledo, t) ∧ In(walterBrownFather, toledo, t) ∧ PracticedLawTogether(walterBrown, walterBrownFather, t).  
+
+This means that Walter Folger Brown and his father were both in Toledo at the same time, and they practiced law together there.  
+
+Thus, we have clear evidence that Walter Folger Brown was indeed in Toledo at some point.
+
+---
+
+#### Step 2: Analyze the hypothesis’s claim
+The hypothesis states that Walter Folger Brown was not in Toledo, represented in FOL as:  
+∃t (¬In(walterBrownFather, toledo, t))  
+
+However, this contradicts the third premise, which explicitly states that both Walter Folger Brown and his father were in Toledo at the same time.  
+
+Therefore, the hypothesis that Walter Folger Brown was not in Toledo is **False** based on the premises.
+
+---
+
+### Final Answer
+False
+
+---
+
+### Input
+{translated_question}
+
+

@@ -1,0 +1,55 @@
+Task Description: You are given a logic problem including a context and a question as follows:
+        Context: ${context}
+        Question: ${question}
+        Options: ${options}
+      The task is to parse the problem as a SAT problem using Z3 syntax, defining declarations, constraints, and options.
+        1. Always include all three section headers in order: # Declarations, # Constraints, # Options
+        2. Declarations must follow exact patterns:
+        - name = EnumSort([items, ...])  for non-numeric items
+        - name = IntSort([numbers, ...])  for numeric items
+        - name = Function([types] -> [return_type])
+        3. Constraints support:
+        - Direct expressions with ==, !=, <=, >=, <, >, Implies(), And(), Or(), Not()
+        - ForAll([var:type, ...], expr) and Exists([var:type, ...], expr)
+        - Count([var:type], condition)
+        - Distinct([var:type], expr)
+        4. Options must use predefined functions:
+        - is_valid(), is_sat(), is_unsat()
+        5. Add explanation with :::
+        6. Avoid:
+        - Add # in any other places apart from three section headers
+        - Add any other unnecessary comment or dashes
+
+      -----------
+      Example：
+      context: The following paragraphs each describe a set of five objects arranged in a fixed order. The statements are logically consistent within each paragraph.\n\nOn a shelf, there are five books: a white book, an orange book, a yellow book, a blue book, and a red book. The yellow book is to the left of the white book. The red book is to the right of the blue book. The yellow book is to the right of the orange book. The blue book is to the right of the white book.
+      question: Which of the following is true?
+      options: 
+            A) The white book is the second from the right.
+            B) The orange book is the second from the right.
+            C) The yellow book is the second from the right.
+            D) The blue book is the second from the right.
+            E) The red book is the second from the right.
+      
+      # Declarations
+      objects = EnumSort([White, Orange, Yellow, Blue, Red])
+      positions = IntSort([1, 2, 3, 4, 5])
+      pos = Function([objects] -> [positions])
+
+      # Constraints
+      Distinct([b:objects], pos(b)) ::: Each book occupies a unique position
+      pos(Yellow) < pos(White) ::: The yellow book is to the left of the white book.
+      pos(Red) > pos(Blue) ::: The red book is to the right of the blue book.
+      pos(Yellow) > pos(Orange) ::: The yellow book is to the right of the orange book.
+      pos(Blue) > pos(White) ::: The blue book is to the right of the white book.
+
+      # Options
+      is_valid(pos(White) == 4)  ::: A) The white book is the second from the right.
+      is_valid(pos(Orange) == 4)  ::: B) The orange book is the second from the right.
+      is_valid(pos(Yellow) == 4)  ::: C) The yellow book is the second from the right.
+      is_valid(pos(Blue) == 4)  ::: D) The blue book is the second from the right.
+      is_valid(pos(Red) == 4)  ::: E) The red book is the second from the right.
+      ---------------
+      Return **only** # Declarations, # Constraints, # Options.
+      Do not include unnecessary symbols such as "**", "numbered lists (like 1., 2., 3., 4.)", " - " etc.
+

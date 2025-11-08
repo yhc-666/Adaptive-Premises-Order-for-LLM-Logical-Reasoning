@@ -1,0 +1,12 @@
+/results
+/.claude
+/.cursor
+.env
+.env.local
+__pycache__/
+*.pyc
+.DS_Store
+__pycache__/
+# Outputs
+outputs/
+#results/
