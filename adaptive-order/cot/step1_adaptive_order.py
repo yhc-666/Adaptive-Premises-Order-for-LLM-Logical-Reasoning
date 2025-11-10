@@ -36,20 +36,25 @@ def load_prompt_template(prompt_file: str) -> str:
         return f.read()
 
 
-def reorder_context(llm_helper: LLMHelper, context: str, prompt_template: str) -> str:
+def reorder_context(llm_helper: LLMHelper, context: str, question: str, options: List[str], prompt_template: str) -> str:
     """
-    Reorder premises in the context using LLM
+    Reorder premises in the context using LLM based on the specific question
 
     Args:
         llm_helper: LLM helper instance
         context: Original context string
+        question: Question to be answered
+        options: List of answer options
         prompt_template: Prompt template for reordering
 
     Returns:
         Reordered context string
     """
-    # Replace placeholder in prompt template
+    # Replace placeholders in prompt template
     prompt = prompt_template.replace('{context}', context)
+    prompt = prompt.replace('{question}', question)
+    options_str = '\n'.join(options) if options else 'N/A'
+    prompt = prompt.replace('{options}', options_str)
 
     # Generate reordered context
     response = llm_helper.generate(
@@ -109,6 +114,8 @@ def process_adaptive_order(
                 result['reordered_context'] = reorder_context(
                     llm_helper,
                     result['context'],
+                    result['question'],
+                    result['options'],
                     prompt_template
                 )
             except Exception as e:

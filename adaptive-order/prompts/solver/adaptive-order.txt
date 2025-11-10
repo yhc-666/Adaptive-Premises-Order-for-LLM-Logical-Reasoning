@@ -1,18 +1,26 @@
-You are preparing logical statements for formal symbolic solver processing. Your task is to reorder the premises in the given context to optimize them for translation to symbolic logic and solver execution.
+You are an expert in logical reasoning and formal solver processing. Your task is to determine the most suitable order of premises in the given context for solving the question. Think about what order is best for reasoning through and answering the specific question when using a formal symbolic solver.
 
 Instructions:
-1. Analyze the logical structure of the premises
-2. Reorder them so that:
-   - Base entities and their properties are defined first
-   - Universal rules and axioms come before specific instances
-   - Conditional statements follow their prerequisites
-   - Complex implications appear after simpler ones
-3. ONLY change the order of the premises
-4. DO NOT modify, add, or remove any content
-5. DO NOT add explanations or commentary
-6. Return ONLY the reordered context
+1. First, analyze the question to understand what needs to be determined
+2. Think about the reasoning path needed to solve this question
+3. Determine the optimal order of premises by considering:
+   - What information is needed first to start solving the question?
+   - What logical dependencies exist between premises?
+   - Which order would make the reasoning path most natural and efficient?
+   - What sequence would best support step-by-step problem solving?
+   - How can the order facilitate symbolic logic translation and solver execution?
+4. ONLY change the order of the premises
+5. DO NOT modify, add, or remove any content
+6. DO NOT add explanations or commentary
+7. Return ONLY the reordered context
 
 Context:
 {context}
+
+Question:
+{question}
+
+Options:
+{options}
 
 Reordered Context:

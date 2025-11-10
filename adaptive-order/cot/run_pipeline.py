@@ -209,14 +209,14 @@ def main():
     )
 
     # Required arguments
-    parser.add_argument('--input_file', type=str, default='data/LogicalDeduction/dev.json',
+    parser.add_argument('--input_file', type=str, default='data/ProofWriter/dev.json',
                         help='Input JSON file with logic problems')
     parser.add_argument('--output_dir', type=str, default='results',
                         help='Base output directory for results')
 
     # Adaptive ordering
     parser.add_argument('--adaptive',
-                        default=False,
+                        default=True,
                         help='Enable adaptive reordering (True/False)')
 
     # LLM configuration
@@ -232,7 +232,7 @@ def main():
                         help='Max tokens for LLM generation')
 
     # Optional sampling
-    parser.add_argument('--n_samples', type=int, default=20,
+    parser.add_argument('--n_samples', type=int, default=None,
                         help='Limit to N samples for testing (default: use all data)')
 
     args = parser.parse_args()

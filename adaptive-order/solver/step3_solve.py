@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Step 2: Solve using Symbolic Solvers
+Step 3: Solve using Symbolic Solvers
 Solves each problem using the appropriate symbolic solver based on selected SL
 """
 
@@ -11,9 +11,9 @@ import sys
 from tqdm import tqdm
 from typing import Dict, List, Tuple
 
-# Add solver_engine to path
+# Add solver_engine to path (go up two levels from solver directory to main project root)
 solver_engine_path = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
     'solver_engine', 'src'
 )
 sys.path.insert(0, solver_engine_path)
@@ -96,6 +96,11 @@ def execute_solver(sl: str, translation: str, item: Dict) -> Tuple[str, str, str
 
 def get_gold_answer(item: Dict) -> str:
     """Extract gold answer from item"""
+    # First check for already-processed gold_answer
+    if 'gold_answer' in item and item['gold_answer']:
+        return item['gold_answer']
+
+    # Fall back to extracting from 'answer' field
     answer = item.get('answer', '')
     if answer in ['A', 'B', 'C', 'D', 'E', 'F', 'G']:
         return answer
@@ -110,9 +115,9 @@ def get_gold_answer(item: Dict) -> str:
 
 def main():
     parser = argparse.ArgumentParser(description='Step 2: Solve problems using symbolic solvers')
-    parser.add_argument('--input_file', type=str, default='results/deepseek/translation/result.json',
+    parser.add_argument('--input_file', type=str, default='results/deepseek-chat/ProntoQA/solver/w_adaptive_order/step2_translate.json',
                        help='Input JSON file path (from step 1)')
-    parser.add_argument('--output_file', type=str, default='results/deepseek/solve/result.json',
+    parser.add_argument('--output_file', type=str, default='results/deepseek-chat/ProntoQA/solver/w_adaptive_order/step3_solve.json',
                        help='Output JSON file path')
     
     args = parser.parse_args()
@@ -130,7 +135,7 @@ def main():
     
     for item in tqdm(data, desc="Solving problems"):
         sl = item.get('SL', 'LP')
-        translation_dict = item.get('translation', {})
+        translation_dict = item.get('translated', {})
         
         if isinstance(translation_dict, dict):
             translation = translation_dict.get(sl, '')

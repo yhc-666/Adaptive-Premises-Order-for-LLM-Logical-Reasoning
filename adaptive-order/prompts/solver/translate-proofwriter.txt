@@ -1,0 +1,50 @@
+Your final task is to translate the logic problem in natural language into first-order logic formulas. The grammar of first-order logic is defined as follows:
+
+logical conjunction: expr1 ∧ expr2
+logical disjunction: expr1 ∨ expr2
+logical exclusive disjunction: expr1 ⊕ expr2
+logical negation: ¬expr1
+expr1 implies expr2: expr1 → expr2
+expr1 if and only if expr2: expr1 ↔ expr2
+logical universal quantification: ∀ x
+logical existential quantification: ∃ x
+Output format: logic form ::: description
+
+---------------
+Example：
+Context: All people who regularly drink coffee are
+dependent on caffeine.
+(... more context here ...)
+If Rina is not a person dependent on caffeine and a
+student, then Rina is either a person dependent
+on caffeine and a student, or a person dependent
+on caffeine nor a student, or neither a person
+dependent on caffeine nor a student.
+
+Question: Based on the above information, is the
+following statement true, false, or uncertain?
+Rina is either a person who jokes about being
+addicted to caffeine or is unaware that caffeine
+is a drug.
+
+Predicates:
+Dependent(x) ::: x is a person dependent on caffeine
+(... more predicates here ...)
+Student(x) ::: x is a student
+
+Premises:
+∀x (Drinks(x) → Dependent(x)) ::: All people who
+regularly drink coffee are dependent on caffeine.
+
+(... more premises here ...)
+∀x (Jokes(x) → ¬Unaware(x)) ::: No one who jokes
+about being addicted to caffeine is unaware that
+caffeine is a drug.
+
+Conclusion:
+Jokes(rina) ⊕ Unaware(rina) ::: Rina is either a
+person who jokes about being addicted to caffeine
+or is unaware that caffeine is a drug.
+---------------
+Return **only** Predicates, Premises, and Conclusion.
+Do not include unnecessary symbols such as "**", "numbered lists (like 1., 2., 3., 4.)", " - " etc.

@@ -200,9 +200,9 @@ def main():
     parser = argparse.ArgumentParser(description='Step 4: Evaluate - Assess COT solving accuracy')
 
     # Input/output arguments
-    parser.add_argument('--input_file', type=str, required=True,
+    parser.add_argument('--input_file', type=str, default='results/deepseek-chat/LogicalDeduction/cot/w_adaptive_order/step3_solve.json',
                         help='Input JSON file from step3_solve_cot')
-    parser.add_argument('--output_dir', type=str, required=True,
+    parser.add_argument('--output_dir', type=str, default='results/deepseek-chat/LogicalDeduction/cot/w_adaptive_order',
                         help='Output directory for evaluation results')
 
     # Adaptive mode indicator

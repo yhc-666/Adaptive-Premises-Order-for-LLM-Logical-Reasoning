@@ -1,17 +1,21 @@
-You are an expert in logical reasoning. Your task is to reorder the premises in the given context to make the logical flow clearer and easier to follow for subsequent reasoning steps.
+You are an expert in logical reasoning. Your task is to determine the most suitable order of premises in the given context for solving the question. Think about what order is best for reasoning through and answering the specific question.
 
 Instructions:
-1. Analyze the logical dependencies between premises
-2. Reorder them so that:
-   - Basic facts and definitions come first
-   - Dependent statements follow the facts they depend on
-   - Rules and implications are placed after the facts they reference
-3. ONLY change the order of the premises
-4. DO NOT modify, add, or remove any content
-5. DO NOT add explanations or commentary
-6. Return ONLY the reordered context
+1. First, analyze the question to understand what needs to be determined
+2. Think about the reasoning path needed to solve this question
+3. Determine the optimal order of premises
+4. ONLY change the order of the premises
+5. DO NOT modify, add, or remove any content
+6. DO NOT add explanations or commentary
+7. Return ONLY the reordered context
 
 Context:
 {context}
+
+Question:
+{question}
+
+Options:
+{options}
 
 Reordered Context:

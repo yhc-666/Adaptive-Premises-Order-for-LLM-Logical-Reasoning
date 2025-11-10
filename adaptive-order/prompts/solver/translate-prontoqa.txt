@@ -1,0 +1,31 @@
+Your final task is to translate the logic problem in natural language into LP logic formulas:
+1. define all the predicates in the problem
+2. parse the problem into logic rules based on the defined predicates
+3. write all the facts mentioned in the problem
+4. parse the question into the logic form (Use && to represent AND, and you cannot use 'NOT' or other negations in LP)
+----------------
+Example:
+Context: Each jompus is fruity.
+(... more context here ...)
+Rompuses are zumpuses. Alex is a tumpus.
+
+Question: True or false: Alex is not shy.
+
+Predicates:
+Jompus($x, bool) ::: Does x belong to Jompus?
+(... more predicates here ...)
+Zumpus($x, bool) ::: Does x belong to Zumpuses?
+
+Facts:
+Tumpuses(Alex, True)
+
+Rules:
+Jompus($x, True) >>> Fruity($x, True)
+(... more rules here ...)
+Dumpus($x, True) >>> Rompus($x, True)
+
+Query:
+Shy(Alex, False)
+---------------
+Return **only** Predicates, Facts, Rules, and Query.
+Do not include unnecessary symbols such as "**", "numbered lists (like 1., 2., 3., 4.)", " - " etc.

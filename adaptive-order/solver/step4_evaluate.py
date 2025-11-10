@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """
-Step 3: Evaluate Results
+Step 4: Evaluate Results
 Evaluates the performance of the solver system
 """
 
 import argparse
 import json
 import os
+import sys
 from typing import Dict, List
+
+# Add parent directory to path to import utils
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from utils.dataset_detector import detect_dataset, get_dataset_statistics
 
 
@@ -171,9 +175,9 @@ def format_evaluation_report(evaluation: Dict) -> str:
  
 def main():
     parser = argparse.ArgumentParser(description='Step 3: Evaluate solver results')
-    parser.add_argument('--input_file', type=str, default='results/deepseek/solve/result.json',
+    parser.add_argument('--input_file', type=str, default='results/deepseek-chat/ProntoQA/solver/w_adaptive_order/step3_solve.json',
                        help='Input JSON file path (from step 2)')
-    parser.add_argument('--output_file', type=str, default='results/deepseek/evaluation/result.txt',
+    parser.add_argument('--output_file', type=str, default='results/deepseek-chat/ProntoQA/solver/w_adaptive_order/step4_evaluate.txt',
                        help='Output evaluation report file path')
     parser.add_argument('--save_detailed',default=True,
                        help='Save detailed results with correctness flags')

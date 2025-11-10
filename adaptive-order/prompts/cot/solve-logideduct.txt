@@ -1,9 +1,9 @@
 ## Task prompt
 Please solve the question step by step based on SAT logic rules, determine which of the options is true.
-Please give your Reasoning and Final Answer in:
+Please give your Reasoning and Final Answer (ONLY a SINGLE LETTER!) in EXACT FORMAT of:
 ### Reasoning
 ...
-### Final Answer
+### Final Answer 
 A/B/C/D/E...
 
 ### Input

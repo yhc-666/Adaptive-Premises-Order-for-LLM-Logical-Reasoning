@@ -61,16 +61,17 @@ def extract_reasoning_and_answer(response: str) -> Tuple[str, str]:
             reasoning = pre_answer_match.group(1).strip()
 
     # Try to extract final answer
-    answer_match = re.search(r'### Final Answer\s*\n?\s*([A-E]|True|False|Unknown)', response, re.IGNORECASE)
+    answer_match = re.search(r'### Final Answer\s*\n?\s*(True|False|Unknown|[A-K])', response, re.IGNORECASE)
     if answer_match:
         final_answer = answer_match.group(1).strip()
     else:
         # Try alternative patterns
-        answer_match = re.search(r'(?:Final Answer|Answer):\s*([A-E]|True|False|Unknown)', response, re.IGNORECASE)
+        answer_match = re.search(r'(?:Final Answer|Answer):\s*(True|False|Unknown|[A-K])', response, re.IGNORECASE)
         if answer_match:
             final_answer = answer_match.group(1).strip()
 
-    return reasoning, final_answer
+    #return reasoning, final_answer
+    return response, final_answer
 
 
 def map_answer_to_option(answer: str, dataset: str) -> str:
@@ -113,11 +114,11 @@ def map_answer_to_option(answer: str, dataset: str) -> str:
     elif dataset == 'LogicalDeduction':
         # LogicalDeduction: Direct A/B/C/D/E
         answer_upper = answer.upper()
-        if answer_upper in ['A', 'B', 'C', 'D', 'E']:
+        if answer_upper in ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K']:
             return answer_upper
         else:
             # Try to extract letter if present
-            match = re.search(r'[A-E]', answer.upper())
+            match = re.search(r'[A-K]', answer.upper())
             if match:
                 return match.group()
             # Default to A if unclear
@@ -245,9 +246,9 @@ def main():
     parser = argparse.ArgumentParser(description='Step 3: Solve with COT - Use Chain of Thought reasoning')
 
     # Input/output arguments
-    parser.add_argument('--input_file', type=str, required=True,
+    parser.add_argument('--input_file', type=str, default='results/deepseek-chat/LogicalDeduction/cot/w_adaptive_order/step2_translate.json',
                         help='Input JSON file from step2_translate')
-    parser.add_argument('--output_file', type=str, required=True,
+    parser.add_argument('--output_file', type=str, default='results/deepseek-chat/LogicalDeduction/cot/w_adaptive_order/step3_solve.json',
                         help='Output JSON file path')
 
     # LLM configuration
