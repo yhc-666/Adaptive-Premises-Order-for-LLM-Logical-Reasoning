@@ -4,6 +4,10 @@ Instructions:
 1. First, analyze the question to understand what needs to be determined
 2. Think about the reasoning path needed to solve this question
 3. Determine the optimal order of premises
+   - Use the Question (and Options if provided) to prioritize premises that help discriminate among answers.
+   - Preferred order: definitions/universal rules before instances; introduce entities before pronouns/references; place dependent facts after the
+   facts they depend on; group premises that combine in one inference step. If multiple orders are equally valid, preserve the original relative order
+   (stability).
 4. ONLY change the order of the premises
 5. DO NOT modify, add, or remove any content
 6. DO NOT add explanations or commentary
